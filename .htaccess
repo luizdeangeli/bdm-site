@@ -1,0 +1,23 @@
+RewriteEngine On
+
+# SSL/HTTPS: tratado pelo nginx/painel da hospedagem (bdm2).
+# Não forçar HTTPS aqui — atrás de proxy o Apache vê HTTP e gera loop infinito.
+
+DirectoryIndex index.html
+
+# URLs limpas -> index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{2,5}$
+RewriteRule ^(.+?)/?$ $1/index.html [L]
+
+# Cache de assets estaticos
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+</IfModule>
